@@ -10,7 +10,9 @@
   <img src="assets/badges/lang_en_on.svg" height="30" alt="English" />
 </p>
 
-<h3>Ditch 2 GB of bloated vendor suites. One 228 KB Liquid Glass capsule for every wireless peripheral on Windows.</h3>
+<h1>BatteryHalo — Liquid Glass Wireless Battery Widget for Windows 11/10</h1>
+
+<p>Ditch 2 GB of bloated vendor suites (G HUB, Armoury Crate, Synapse, iCUE, SteelSeries GG). One 228 KB dockable taskbar capsule for every wireless mouse, keyboard, headset &amp; controller.</p>
 
 <p align="center">
   <a href="https://github.com/zikkkkkking1009/BatteryHalo/releases/download/v1.1.0/BatteryHalo-v1.1.0-win-x64.zip"><img src="assets/badges/cta_download_en.svg" height="42" alt="Download for Windows v1.1.0 (136 KB)" /></a>
@@ -42,7 +44,7 @@
 </p>
 
 <p align="center">
-  <sub>① Drag across dark/light wallpapers (real-time adaptive refraction) → ② Pull down to wake auto-hide taskbar & snap into the drop zone → ③ Click to expand the minimalist card</sub>
+  <sub>① Dark Liquid Glass → ② Live light-wallpaper adaptive morph → ③ Auto-wake hidden taskbar &amp; magnetic dock → ④ Click to expand minimalist multi-brand card</sub>
 </p>
 
 ---
@@ -164,6 +166,8 @@ CLI options:
 
 <br />
 
+- **Can I check Razer / Logitech / ROG / SteelSeries / DualSense battery without Synapse, G HUB or Armoury Crate?**: Yes. BatteryHalo reads battery levels directly via native Windows Bluetooth/BLE, USB-IF HID, XInput, and verified open-source vendor protocols — zero vendor suites needed.
+- **Does it work with Windows 11 auto-hide taskbar and 4K high-DPI displays?**: Yes. Dragging the capsule near the bottom edge automatically wakes a hidden taskbar with a dashed drop zone, and PerMonitorV2 scaling keeps everything sharp on 4K displays while auto-hiding in fullscreen games.
 - **SmartScreen warning on first run**: The binary is unsigned. Choose **More info → Run anyway**, or build it locally with `build.bat ci`.
 - **Config & log paths**:
   - Config: `%APPDATA%\BatteryHalo\settings.ini`

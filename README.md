@@ -10,7 +10,9 @@
   <a href="README_EN.md"><img src="assets/badges/lang_en_off.svg" height="30" alt="Switch to English" /></a>
 </p>
 
-<h3>告别 2GB 厂商全家桶，一个 228 KB 液态玻璃胶囊看清所有无线外设电量</h3>
+<h1>BatteryHalo 电量光环 — Windows 11/10 任务栏无线外设电量监控</h1>
+
+<p>告别 2GB 驱动全家桶（G HUB / 奥创 Armoury Crate / 雷云 Synapse / iCUE / GG）—— 一个 228 KB 液态玻璃胶囊，实时显示蓝牙与 2.4GHz 鼠标、键盘、耳机、手柄电量。</p>
 
 <p align="center">
   <a href="https://github.com/zikkkkkking1009/BatteryHalo/releases/download/v1.1.0/BatteryHalo-v1.1.0-win-x64.zip"><img src="assets/badges/cta_download_zh.svg" height="42" alt="立即下载 Windows 版 v1.1.0 (136 KB)" /></a>
@@ -42,7 +44,7 @@
 </p>
 
 <p align="center">
-  <sub>① 桌面自由拖动（深浅壁纸实时自适应折射） → ② 无空气墙直拖任务栏（自动唤醒 + 虚线停靠槽） → ③ 轻点展开极简详情卡片</sub>
+  <sub>① 深色液态玻璃 → ② 浅色壁纸实时自适应 → ③ 自动唤醒隐藏任务栏并一拖停靠 → ④ 轻点展开多品牌极简详情卡</sub>
 </p>
 
 ---
@@ -178,6 +180,8 @@ tests/
 
 <br />
 
+- **不用装罗技 G HUB / 华硕奥创 / 雷蛇雷云也能看电量吗？**：可以。BatteryHalo 直接通过 Windows 原生蓝牙/BLE、标准 USB-IF HID、XInput 以及开源驱动协议读取电量，完全无需安装或后台常驻任何厂商全家桶。
+- **支持 Windows 11 自动隐藏任务栏和 4K 高分屏吗？**：原生支持。拖动胶囊靠近任务栏底部时会自动唤醒隐藏任务栏并弹出虚线停靠槽；内置 PerMonitorV2 高 DPI 缩放与全屏游戏自动退避。
 - **首次运行提示 Windows SmartScreen**：程序未购买商业代码签名证书，点击 **更多信息 → 仍要运行**，或自行通过 `build.bat ci` 编译。
 - **配置与日志位置**：
   - 配置：`%APPDATA%\BatteryHalo\settings.ini`
