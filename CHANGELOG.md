@@ -1,5 +1,20 @@
 # Changelog
 
+## v1.1.0 (2026-12-28)
+Major peripheral compatibility expansion — verified byte-level HID protocols from **OpenRazer**, **Sapd/HeadsetControl**, and Linux **`hid-playstation.c`**, strictly VID/PID-gated with zero impact on unrelated devices or UI minimalism.
+
+### Added Brands & Protocols
+- **Razer (`VID 0x1532`)**: 85+ wireless mice & keyboards via synchronous 91-byte Feature Report (`0x07/0x80` battery, `0x07/0x84` charging, XOR CRC) — Viper V2/V3/V4 Pro, DeathAdder V2/V3/V4 Pro, Basilisk V3 Pro / 35K, Orochi V2, Cobra Pro, Naga, Pro Click, BlackWidow / DeathStalker V2 Pro, plus fallback probing for unlisted wireless Razer models.
+- **Sony PlayStation (`VID 0x054C`)**: Passive input report reader for DualShock 4 (`0x05C4`, `0x09CC`, `0x0BA0`) and DualSense / DualSense Edge (`0x0CE6`, `0x0DF2`) over both USB and Bluetooth using unmanaged overlapped I/O.
+- **SteelSeries (`VID 0x1038`)**: Arctis 1, 7, 7+, 7P, 7X, 9, Pro Wireless, Nova 3P/3X, Nova 5/5X, Nova 7 (discrete Gen 1 & percentage Gen 2), and Nova Pro Wireless.
+- **Corsair (`VID 0x1B1C`)**: Void / Void Pro / Void Elite / HS70 wireless headsets (`0xC9/0x64` protocol with mic-up bit filtering).
+- **HyperX (`VID 0x03F0` / `0x0951`)**: Cloud Alpha Wireless, Cloud II Wireless (HP), Cloud III S Wireless, and Cloud Flight Wireless.
+- **ATK / MCHOSE**: ATK Neptune N9 V2 Ultra (`0x373B:0x12D6`), MCHOSE X9 (`0x3837:0x6045`), and MCHOSE V9 Pro (`0x291D:0x385D`) via `0x55/0x65` protocol.
+- **Logitech Headsets Upgrade**: Added `UsagePage 0x000C` support for known wireless gaming headsets (e.g. G535) and HID++ 2.0 `0x1F20` ADC voltage fallback for G533 / G535 / G733 / G933 / G935 / G Pro X series.
+- **Expanded Brand Classification**: Broad global + domestic peripheral naming keywords (no name-whitelist drops).
+
+> Note: Newly added brand protocols are verified against upstream open-source specs and covered by `SelfTest` unit tests; hardware feedback from owners of each brand is welcome via GitHub Issues.
+
 ## v1.0.0 (2026-12-28)
 Initial public release of **BatteryHalo（电量光环）** — a minimalist, zero-dependency Liquid Glass wireless peripheral battery monitor for Windows 10 (2004+) / Windows 11.
 

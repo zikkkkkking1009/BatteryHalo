@@ -164,6 +164,9 @@ namespace MyFinderBattery
         private static extern bool HidD_GetFeature(IntPtr h, byte[] reportBuffer, int reportBufferLength);
 
         [DllImport("hid.dll", SetLastError = true)]
+        private static extern bool HidD_SetFeature(IntPtr h, byte[] reportBuffer, int reportBufferLength);
+
+        [DllImport("hid.dll", SetLastError = true)]
         private static extern int HidP_GetValueCaps(int reportType, [Out] HIDP_VALUE_CAPS[] valueCaps, ref ushort valueCapsLength, IntPtr preparsedData);
 
         [DllImport("hid.dll", SetLastError = true)]

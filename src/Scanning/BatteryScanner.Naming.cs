@@ -92,7 +92,7 @@ namespace MyFinderBattery
             return false;
         }
 
-        private static void Classify(string name, out string type, out string category)
+        internal static void Classify(string name, out string type, out string category)
         {
             string n = (name ?? "").ToLowerInvariant();
 
@@ -102,7 +102,11 @@ namespace MyFinderBattery
                 n.Contains("hhkb") || n.Contains("filco") || n.Contains("lofree") || n.Contains("leopold") ||
                 n.Contains("varmilo") || n.Contains("realforce") || n.Contains("akko") || n.Contains("niz") ||
                 n.Contains("rk61") || n.Contains("rk84") || n.Contains("anne pro") || n.Contains("wooting") ||
-                n.Contains("magic keyboard") || n.Contains("k380") || n.Contains("k780"))
+                n.Contains("magic keyboard") || n.Contains("k380") || n.Contains("k780") ||
+                n.Contains("blackwidow") || n.Contains("deathstalker") || n.Contains("huntsman") || n.Contains("joro") ||
+                n.Contains("melgeek") || n.Contains("iqunix") || n.Contains("epomaker") || n.Contains("ajazz") ||
+                n.Contains("leobog") || n.Contains("rainy75") || n.Contains("hi75") || n.Contains("crush80") ||
+                n.Contains("drunkdeer") || n.Contains("monsgeek") || n.Contains("vgn s99") || n.Contains("k98"))
             {
                 type = "keyboard";
                 category = "无线键盘";
@@ -112,11 +116,19 @@ namespace MyFinderBattery
             if (n.Contains("mouse") || n.Contains("鼠标") || n.Contains("keris") || n.Contains("harpe") ||
                 n.Contains("gladius") || n.Contains("pugio") || n.Contains("chakram") || n.Contains("spatha") ||
                 n.Contains("viper") || n.Contains("deathadder") || n.Contains("basilisk") || n.Contains("g502") ||
-                n.Contains("mx master") || n.Contains("aerox") || n.Contains("pulsar") || n.Contains("atk") || n.Contains("scyrox") ||
+                n.Contains("mx master") || n.Contains("aerox") || n.Contains("pulsar") || n.Contains("scyrox") ||
                 n.Contains("gpw") || n.Contains("superlight") || n.Contains("g304") || n.Contains("g305") ||
                 n.Contains("orochi") || n.Contains("magic mouse") || n.Contains("magic trackpad") ||
                 n.Contains("trackpad") || n.Contains("wacom") || n.Contains("m720") || n.Contains("anywhere") ||
-                n.Contains("lamzu") || n.Contains("finalmouse") || n.Contains("zowie") || n.Contains("vgn") || n.Contains("rapoo"))
+                n.Contains("lamzu") || n.Contains("finalmouse") || n.Contains("zowie") || n.Contains("vgn") || n.Contains("rapoo") ||
+                n.Contains("cobra") || n.Contains("naga") || n.Contains("pro click") || n.Contains("atheris") ||
+                n.Contains("mamba") || n.Contains("lancehead") || n.Contains("hyperpolling") ||
+                n.Contains("vxe") || n.Contains("darmoshark") || n.Contains("wlmouse") || n.Contains("zaopin") ||
+                n.Contains("ninjutso") || n.Contains("glorious") || n.Contains("endgame") || n.Contains("vaxee") ||
+                n.Contains("dareu") || n.Contains("mchose a") || n.Contains("mchose l") || n.Contains("mchose k") ||
+                n.Contains("mchose m") || n.Contains("atk x1") || n.Contains("atk f1") || n.Contains("atk z1") ||
+                n.Contains("atk u2") || n.Contains("atk r1") || n.Contains("dragonfly") || n.Contains("prime wireless") ||
+                n.Contains("rival 3") || n.Contains("rival 650") || n.Contains("m65") || n.Contains("katar") || n.Contains("harpo"))
             {
                 type = "mouse";
                 category = "无线鼠标";
@@ -126,13 +138,21 @@ namespace MyFinderBattery
             if (n.Contains("headset") || n.Contains("headphone") || n.Contains("earphone") || n.Contains("earbuds") ||
                 n.Contains("pelta") || n.Contains("bowie") || n.Contains("edifier") || n.Contains("airpods") ||
                 n.Contains("freebuds") || n.Contains("buds") || n.Contains("wh-") || n.Contains("wf-") ||
-                n.Contains("bose") || n.Contains("sony") || n.Contains("jbl") || n.Contains("耳机") || n.Contains("耳麦") ||
+                n.Contains("bose") || n.Contains("jbl") || n.Contains("耳机") || n.Contains("耳麦") ||
                 n.Contains("sennheiser") || n.Contains("momentum") || n.Contains("marshall") || n.Contains("beats") ||
                 n.Contains("soundcore") || n.Contains("moondrop") || n.Contains("qcy") || n.Contains("enco") ||
                 n.Contains("freeclip") || n.Contains("nothing ear") || n.Contains("pixel buds") || n.Contains("galaxy buds") ||
                 n.Contains("linkbuds") || n.Contains("qc35") || n.Contains("qc45") || n.Contains("xm3") ||
                 n.Contains("xm4") || n.Contains("xm5") || n.Contains("cloud") || n.Contains("arctis") ||
-                n.Contains("barracuda") || n.Contains("blackshark") || n.Contains("hs80") || n.Contains("virtuoso"))
+                n.Contains("barracuda") || n.Contains("blackshark") || n.Contains("kraken") || n.Contains("hs80") ||
+                n.Contains("hs70") || n.Contains("void") || n.Contains("virtuoso") || n.Contains("astro") ||
+                n.Contains("inzone") || n.Contains("pulse 3d") || n.Contains("pulse elite") || n.Contains("audeze") ||
+                n.Contains("maxwell") || n.Contains("epos") || n.Contains("gsp") || n.Contains("jabra") ||
+                n.Contains("shokz") || n.Contains("openrun") || n.Contains("openfit") || n.Contains("audio-technica") ||
+                n.Contains("ath-") || n.Contains("beoplay") || n.Contains("bowers") || n.Contains("px7") || n.Contains("px8") ||
+                n.Contains("neptune") || n.Contains("mchose v9") || n.Contains("mchose x9") || n.Contains("mchose s9") ||
+                n.Contains("g533") || n.Contains("g535") || n.Contains("g733") || n.Contains("g933") || n.Contains("g935") ||
+                n.Contains("g pro x") || n.Contains("atk n9") || n.Contains("delta ii") || n.Contains("cetra"))
             {
                 type = "headphone";
                 category = "无线耳机";
@@ -142,7 +162,9 @@ namespace MyFinderBattery
             if (n.Contains("controller") || n.Contains("gamepad") || n.Contains("手柄") || n.Contains("xbox") ||
                 n.Contains("dualsense") || n.Contains("dualshock") || n.Contains("8bitdo") ||
                 n.Contains("flydigi") || n.Contains("beitong") || n.Contains("gulikit") ||
-                n.Contains("switch pro") || n.Contains("joy-con") || n.Contains("pro controller"))
+                n.Contains("switch pro") || n.Contains("joy-con") || n.Contains("pro controller") ||
+                n.Contains("gamesir") || n.Contains("bigbig won") || n.Contains("mobapad") ||
+                n.Contains("vader") || n.Contains("apex ") || n.Contains("kk3") || n.Contains("cyclone"))
             {
                 type = "gamepad";
                 category = "游戏手柄";

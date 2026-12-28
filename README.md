@@ -44,16 +44,22 @@
 
 ## 支持设备
 
-| 连接方式 | 协议 / 品牌 | 说明 |
+| 连接方式 | 协议 / 品牌 | 支持情况与说明 |
 | --- | --- | --- |
 | 蓝牙 / BLE | PnP 硬件类 + GATT `0x180F` / `0x2A19` | **不挑品牌**：按系统硬件类与电量属性自动识别（多电池 TWS / 分体键盘取最低有效电量） |
 | 标准 HID | USB-IF `0x06/0x20` & `0x85/0x65..0x66` | 品牌无关的标准 HID 电量键盘、触控板、数位板、耳机等 |
 | XInput | Windows 原生 `xinput1_4.dll` | Xbox One / Series X\|S 及兼容无线手柄 |
-| 2.4GHz 接收器 | 罗技 HID++ 2.0 | Unifying / Bolt / Lightspeed 接收器及直连设备 |
-| 2.4GHz 接收器 | 华硕 ROG | 耳机、鼠标、键盘（Omni 接收器未知新款 PID 自动探测） |
-| 2.4GHz 接收器 | Compx / 狼蛛等 | `0x3554` 2.4GHz 无线键盘接收器 |
+| 2.4GHz 接收器 | 华硕 ROG（已实机验证） | 耳机、鼠标、键盘（Omni 接收器未知新款 PID 自动探测） |
+| 2.4GHz 接收器 | Compx / 狼蛛等（已实机验证） | `0x3554` 2.4GHz 无线键盘接收器 |
+| 2.4GHz 接收器 | 罗技 Logitech HID++ 2.0 / `0x1F20` | Unifying / Bolt / Lightspeed、直连设备及 G533/G535/G733/G933/G935/G Pro X 耳机* |
+| 2.4GHz / USB | 雷蛇 Razer（`0x1532`） | 85+ 款无线鼠标/键盘（Viper V2/V3/V4 Pro、DeathAdder V2/V3/V4 Pro、Basilisk V3 Pro、Orochi V2、Cobra Pro、Naga、BlackWidow/DeathStalker V2 Pro 等，OpenRazer 90B Feature 协议）* |
+| 2.4GHz 接收器 | 赛睿 SteelSeries（`0x1038`） | Arctis 1/7/7+/7P/7X/9/Pro、Nova 3P/5/7(Gen 1&2)/Pro Wireless（HeadsetControl 协议）* |
+| 2.4GHz 接收器 | 海盗船 Corsair（`0x1B1C`） | Void / Void Pro / Void Elite / HS70 无线耳机（HeadsetControl 协议）* |
+| 2.4GHz 接收器 | 极度未知 HyperX（`0x03F0`/`0x0951`） | Cloud Alpha Wireless、Cloud II Wireless (HP)、Cloud III S Wireless、Cloud Flight（HeadsetControl 协议）* |
+| USB / 蓝牙 | Sony PlayStation（`0x054C`） | DualShock 4、DualSense、DualSense Edge（Linux `hid-playstation` 协议）* |
+| 2.4GHz 接收器 | ATK / 迈从 MCHOSE | ATK Neptune N9 V2 Ultra、MCHOSE X9 / V9 Pro（`0x55/0x65` 协议）* |
 
-> **其他品牌 2.4GHz 接收器**：雷蛇、海盗船、赛睿等闭源私有协议各不相同，无法无抓包通用。如果某台设备未显示，运行下面命令生成**脱敏诊断报告**（不含用户名、完整 MAC 或序列号）并提交 [Issue](https://github.com/zikkkkkking1009/BatteryHalo/issues)：
+> `*` 标注的品牌已严格按官方开源上游驱动（OpenRazer / HeadsetControl / Linux `hid-playstation`）字节规范实现并通过 `SelfTest` 单元测试，因开发者手头无对应实体硬件，**欢迎对应品牌玩家反馈实测结果**。若你的设备仍未显示，可运行以下命令生成**脱敏诊断报告**（不含用户名、完整 MAC 或序列号）并提交 [Issue](https://github.com/zikkkkkking1009/BatteryHalo/issues)：
 > ```bat
 > BatteryHalo.exe --diag diag.txt
 > ```
@@ -62,7 +68,7 @@
 
 ### 方式一：直接下载（推荐）
 
-前往 [Releases](https://github.com/zikkkkkking1009/BatteryHalo/releases/latest) 下载 `BatteryHalo-v1.0.0-win-x64.zip`，解压后双击 `BatteryHalo.exe` 即可运行（Windows 自带 .NET Framework 4.x，无需安装任何运行时）。
+前往 [Releases](https://github.com/zikkkkkking1009/BatteryHalo/releases/latest) 下载 `BatteryHalo-v1.1.0-win-x64.zip`，解压后双击 `BatteryHalo.exe` 即可运行（Windows 自带 .NET Framework 4.x，无需安装任何运行时）。
 
 ### 方式二：交互说明
 

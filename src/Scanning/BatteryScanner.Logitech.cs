@@ -32,6 +32,22 @@ namespace MyFinderBattery
             lock (LgSlotsLock) { LgLastFullProbe = DateTime.MinValue; }
         }
 
+        private static bool IsKnownLogitechHeadsetPid(ushort pid)
+        {
+            switch (pid)
+            {
+                case 0x0A66: // G533
+                case 0x0AC4: // G535
+                case 0x0AB5: case 0x0AFE: case 0x0B1F: // G733
+                case 0x0A5B: case 0x0A5C: // G933
+                case 0x0A87: case 0x0A89: // G935
+                case 0x0AA7: case 0x0AAA: case 0x0ABA: case 0x0AFB: case 0x0AFC: // G Pro / Pro X / Pro X2
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
         private static void ScanLogitech(List<HidIface> ifaces, List<DeviceInfo> output)
         {
             if (ifaces == null || ifaces.Count == 0) return;
@@ -41,7 +57,7 @@ namespace MyFinderBattery
             {
                 if (i.Vid != LogitechVid) continue;
                 if (i.OutLen < 7) continue;
-                if (i.UsagePage < 0xFF00) continue;
+                if (i.UsagePage < 0xFF00 && !(IsKnownLogitechHeadsetPid(i.Pid) && i.UsagePage == 0x000C)) continue;
                 if (i.Path.IndexOf("bth", StringComparison.OrdinalIgnoreCase) >= 0) continue; // 蓝牙走 WinRT 路径
 
                 List<HidIface> lst;
@@ -152,8 +168,19 @@ namespace MyFinderBattery
 
             if (string.IsNullOrEmpty(name))
             {
-                name = "Logitech 设备 " + index;
-                if (type == "other") { type = "mouse"; category = "无线鼠标"; }
+                string prodName = CleanName(iface.Product);
+                if (!string.IsNullOrEmpty(prodName)) name = prodName;
+                else name = "Logitech 设备 " + index;
+                if (type == "other")
+                {
+                    if (IsKnownLogitechHeadsetPid(iface.Pid)) { type = "headphone"; category = "无线耳机"; }
+                    else { type = "mouse"; category = "无线鼠标"; }
+                }
+            }
+            else if (type == "other" && IsKnownLogitechHeadsetPid(iface.Pid))
+            {
+                type = "headphone";
+                category = "无线耳机";
             }
 
             var d = new DeviceInfo();
@@ -270,7 +297,41 @@ namespace MyFinderBattery
                 }
             }
 
+            feature = LgGetFeature(iface, devIndex, 0x1F20);
+            if (feature > 0)
+            {
+                byte[] r = LgRequest(iface, devIndex, (byte)feature, 0x00, null, 320);
+                int mapped;
+                bool chg;
+                if (TryParseLogitechAdcBattery(r, out mapped, out chg))
+                {
+                    level = mapped;
+                    charging = chg;
+                    return true;
+                }
+            }
+
             return false;
+        }
+
+        internal static bool TryParseLogitechAdcBattery(byte[] r, out int level, out bool charging)
+        {
+            level = 0;
+            charging = false;
+            if (r == null || r.Length < 7) return false;
+
+            int state = r[6];
+            if (state != 0x01 && state != 0x03) return false; // 0x00 = offline / invalid
+
+            int millivolt = (r[4] << 8) | r[5];
+            if (millivolt < 3400 || millivolt > 4500) return false;
+
+            int mapped = EstimatePercentFromVoltage(millivolt);
+            if (mapped < 1 || mapped > 100) return false;
+
+            level = mapped;
+            charging = state == 0x03;
+            return true;
         }
 
         internal static bool TryParseUnifiedBattery(byte[] r, out int level, out bool charging)

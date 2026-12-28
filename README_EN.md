@@ -49,11 +49,17 @@ One unified Liquid Glass capsule — float it freely on your desktop or dock it 
 | Bluetooth / BLE | PnP Class + GATT `0x180F` / `0x2A19` | Brand-agnostic detection via Windows PnP hardware classes & battery properties (lowest valid reading for multi-battery TWS/split keyboards) |
 | Standard HID | USB-IF `0x06/0x20` & `0x85/0x65..0x66` | Generic HID Battery Strength & Battery System Feature reports |
 | XInput | Native `xinput1_4.dll` | Xbox One / Series X\|S & compatible wireless gamepads |
-| 2.4GHz Receiver | Logitech HID++ 2.0 | Unifying / Bolt / Lightspeed receivers & direct USB/wireless |
-| 2.4GHz Receiver | ASUS ROG | Headsets, mice, keyboards (auto-probes unknown newer Omni PIDs) |
-| 2.4GHz Receiver | Compx / AULA etc. | `0x3554` 2.4GHz wireless keyboard receivers |
+| 2.4GHz Receiver | ASUS ROG (hardware-verified) | Headsets, mice, keyboards (auto-probes unknown newer Omni PIDs) |
+| 2.4GHz Receiver | Compx / AULA etc. (hardware-verified) | `0x3554` 2.4GHz wireless keyboard receivers |
+| 2.4GHz Receiver | Logitech HID++ 2.0 / `0x1F20` | Unifying / Bolt / Lightspeed, direct USB/wireless, plus G533/G535/G733/G933/G935/G Pro X headsets* |
+| 2.4GHz / USB | Razer (`0x1532`) | 85+ wireless mice & keyboards (Viper V2/V3/V4 Pro, DeathAdder V2/V3/V4 Pro, Basilisk V3 Pro, Orochi V2, Cobra Pro, Naga, BlackWidow/DeathStalker V2 Pro, etc. via OpenRazer 90B Feature Report)* |
+| 2.4GHz Receiver | SteelSeries (`0x1038`) | Arctis 1/7/7+/7P/7X/9/Pro, Nova 3P/5/7(Gen 1&2)/Pro Wireless (HeadsetControl protocol)* |
+| 2.4GHz Receiver | Corsair (`0x1B1C`) | Void / Void Pro / Void Elite / HS70 wireless headsets (HeadsetControl protocol)* |
+| 2.4GHz Receiver | HyperX (`0x03F0`/`0x0951`) | Cloud Alpha Wireless, Cloud II Wireless (HP), Cloud III S Wireless, Cloud Flight (HeadsetControl protocol)* |
+| USB / Bluetooth | Sony PlayStation (`0x054C`) | DualShock 4, DualSense, DualSense Edge (Linux `hid-playstation` protocol)* |
+| 2.4GHz Receiver | ATK / MCHOSE | ATK Neptune N9 V2 Ultra, MCHOSE X9 / V9 Pro (`0x55/0x65` protocol)* |
 
-> **Other proprietary 2.4GHz dongles** (Razer, Corsair, SteelSeries, etc.) use closed vendor protocols. If your device is missing, generate a **privacy-safe diagnostic report** (no username, full MAC, or serial paths) and attach it to an [Issue](https://github.com/zikkkkkking1009/BatteryHalo/issues):
+> `*` Implemented strictly from upstream open-source protocol specs (OpenRazer / HeadsetControl / Linux `hid-playstation`) and verified with `SelfTest` unit tests; physical hardware reports from community owners are welcome! If a device is still missing, attach a **privacy-safe diagnostic report** (no username, full MAC, or serial paths) to an [Issue](https://github.com/zikkkkkking1009/BatteryHalo/issues):
 > ```bat
 > BatteryHalo.exe --diag diag.txt
 > ```
@@ -62,7 +68,7 @@ One unified Liquid Glass capsule — float it freely on your desktop or dock it 
 
 ### Download Release (Recommended)
 
-Grab `BatteryHalo-v1.0.0-win-x64.zip` from [Releases](https://github.com/zikkkkkking1009/BatteryHalo/releases/latest), unzip, and run `BatteryHalo.exe` — no extra runtime required.
+Grab `BatteryHalo-v1.1.0-win-x64.zip` from [Releases](https://github.com/zikkkkkking1009/BatteryHalo/releases/latest), unzip, and run `BatteryHalo.exe` — no extra runtime required.
 
 ### Controls
 

@@ -32,6 +32,10 @@ class SelfTest
         TestGlassProcessor();
         TestPopupPlacement();
         TestTaskbarAndThemeLerp();
+        TestRazerProtocol();
+        TestPlayStationProtocol();
+        TestHeadsetProtocols();
+        TestExpandedBrandNaming();
 
         Console.WriteLine(string.Format("Summary: {0} passed, {1} failed", passed, failed));
         return failed == 0 ? 0 : 1;
@@ -454,5 +458,143 @@ class SelfTest
 
         int vcapsSize = BatteryScanner.GetHidValueCapsStructSize();
         Check("Hid.ValueCapsStructSize72", vcapsSize == 72, "size=" + vcapsSize);
+    }
+
+    private static void TestRazerProtocol()
+    {
+        byte[] req = BatteryScanner.BuildRazerFeatureReport(0x1F, 0x07, 0x80);
+        bool reqOk = req != null && req.Length == 91 &&
+                     req[0] == 0x00 && req[2] == 0x1F && req[6] == 0x02 &&
+                     req[7] == 0x07 && req[8] == 0x80 &&
+                     req[89] == BatteryScanner.ComputeRazerCrc(req);
+        Check("Razer.BuildBatteryReport91", reqOk, "tx=0x1F cmd=0x07/0x80 crcOK");
+
+        byte[] resp = new byte[91];
+        resp[0] = 0x00; resp[1] = 0x02; resp[2] = 0x1F;
+        resp[6] = 0x02; resp[7] = 0x07; resp[8] = 0x80; resp[10] = 0xCC; // 204/255 = 80%
+        resp[89] = BatteryScanner.ComputeRazerCrc(resp);
+        int pct;
+        bool batOk = BatteryScanner.TryParseRazerBatteryResponse(resp, out pct) && pct == 80;
+        Check("Razer.ParseBattery80", batOk, "raw=0xCC pct=" + pct);
+
+        resp[10] = 0x00;
+        resp[89] = BatteryScanner.ComputeRazerCrc(resp);
+        Check("Razer.RejectZeroBattery", !BatteryScanner.TryParseRazerBatteryResponse(resp, out pct), "zero rejected");
+
+        resp[10] = 0x80;
+        resp[89] ^= 0xFF;
+        Check("Razer.RejectBadCrc", !BatteryScanner.TryParseRazerBatteryResponse(resp, out pct), "bad crc rejected");
+
+        byte[] chg = new byte[91];
+        chg[1] = 0x02; chg[7] = 0x07; chg[8] = 0x84; chg[10] = 0x01;
+        chg[89] = BatteryScanner.ComputeRazerCrc(chg);
+        bool isChg;
+        Check("Razer.ParseChargingTrue", BatteryScanner.TryParseRazerChargingResponse(chg, out isChg) && isChg, "charging=true");
+
+        chg[10] = 0x00;
+        chg[89] = BatteryScanner.ComputeRazerCrc(chg);
+        Check("Razer.ParseChargingFalse", BatteryScanner.TryParseRazerChargingResponse(chg, out isChg) && !isChg, "charging=false");
+
+        byte tx; string fname, dtype;
+        bool pidMouse = BatteryScanner.ResolveRazerPid(0x00C1, out tx, out fname, out dtype) && tx == 0x1F && dtype == "mouse";
+        bool pidKbd = BatteryScanner.ResolveRazerPid(0x0290, out tx, out fname, out dtype) && tx == 0x9F && dtype == "keyboard";
+        Check("Razer.ResolvePids", pidMouse && pidKbd, "Viper V3 Pro + DeathStalker V2 Pro");
+    }
+
+    private static void TestPlayStationProtocol()
+    {
+        int lvl; bool chg;
+
+        byte[] ds4Usb = new byte[64];
+        ds4Usb[0] = 0x01; ds4Usb[30] = 0x15; // cable=1, raw=5 -> 55% charging
+        Check("PS.DS4UsbCharging", BatteryScanner.TryParseDualShock4Battery(ds4Usb, ds4Usb.Length, out lvl, out chg) && lvl == 55 && chg, "lvl=" + lvl);
+
+        ds4Usb[30] = 0x08; // cable=0, raw=8 -> 85% discharging
+        Check("PS.DS4UsbDischarging", BatteryScanner.TryParseDualShock4Battery(ds4Usb, ds4Usb.Length, out lvl, out chg) && lvl == 85 && !chg, "lvl=" + lvl);
+
+        ds4Usb[30] = 0x1B; // cable=1, raw=11 -> 100% full
+        Check("PS.DS4UsbFull", BatteryScanner.TryParseDualShock4Battery(ds4Usb, ds4Usb.Length, out lvl, out chg) && lvl == 100 && !chg, "lvl=" + lvl);
+
+        byte[] ds4Bt = new byte[78];
+        ds4Bt[0] = 0x11; ds4Bt[32] = 0x0A; // cable=0, raw=10 -> 100%
+        Check("PS.DS4BtFull", BatteryScanner.TryParseDualShock4Battery(ds4Bt, ds4Bt.Length, out lvl, out chg) && lvl == 100 && !chg, "lvl=" + lvl);
+
+        byte[] dsUsb = new byte[64];
+        dsUsb[0] = 0x01; dsUsb[53] = 0x06; // discharging, raw=6 -> 65%
+        Check("PS.DualSenseUsbDischarging", BatteryScanner.TryParseDualSenseBattery(dsUsb, dsUsb.Length, out lvl, out chg) && lvl == 65 && !chg, "lvl=" + lvl);
+
+        dsUsb[53] = 0x13; // charging, raw=3 -> 35%
+        Check("PS.DualSenseUsbCharging", BatteryScanner.TryParseDualSenseBattery(dsUsb, dsUsb.Length, out lvl, out chg) && lvl == 35 && chg, "lvl=" + lvl);
+
+        dsUsb[53] = 0x2A; // full
+        Check("PS.DualSenseUsbFull", BatteryScanner.TryParseDualSenseBattery(dsUsb, dsUsb.Length, out lvl, out chg) && lvl == 100 && !chg, "lvl=" + lvl);
+
+        dsUsb[53] = 0xF0; // error
+        Check("PS.DualSenseRejectError", !BatteryScanner.TryParseDualSenseBattery(dsUsb, dsUsb.Length, out lvl, out chg), "error rejected");
+
+        byte[] dsBt = new byte[78];
+        dsBt[0] = 0x31; dsBt[54] = 0x07; // BT discharging, raw=7 -> 75%
+        Check("PS.DualSenseBtDischarging", BatteryScanner.TryParseDualSenseBattery(dsBt, dsBt.Length, out lvl, out chg) && lvl == 75 && !chg, "lvl=" + lvl);
+    }
+
+    private static void TestHeadsetProtocols()
+    {
+        byte[] normUnnum = BatteryScanner.NormalizeHidInputPayload(new byte[] { 0x00, 0xB0, 0x01, 0x55 }, 4, true);
+        byte[] normNum = BatteryScanner.NormalizeHidInputPayload(new byte[] { 0x06, 0xB0, 0x01, 0x55 }, 4, false);
+        Check("Hid.NormalizeUnnumbered", normUnnum.Length == 3 && normUnnum[0] == 0xB0 && normNum.Length == 4 && normNum[0] == 0x06, "ok");
+
+        int lvl; bool chg;
+
+        // SteelSeries Nova 7 discrete (0x2202) & Gen 2 (0x227E)
+        Check("SS.Nova7Discrete", BatteryScanner.TryParseSteelSeriesNova7(new byte[] { 0xB0, 0x00, 0x03, 0x03 }, 0x2202, out lvl, out chg) && lvl == 75 && !chg, "lvl=" + lvl);
+        Check("SS.Nova7Gen2Percent", BatteryScanner.TryParseSteelSeriesNova7(new byte[] { 0xB0, 0x00, 82, 0x01 }, 0x227E, out lvl, out chg) && lvl == 82 && chg, "lvl=" + lvl);
+        Check("SS.Nova7Offline", !BatteryScanner.TryParseSteelSeriesNova7(new byte[] { 0xB0, 0x00, 0x03, 0x00 }, 0x2202, out lvl, out chg), "offline rejected");
+
+        // SteelSeries Arctis 7+, Nova 5, Nova Pro, Arctis 7 legacy, Arctis 1, Arctis 9
+        Check("SS.Arctis7Plus", BatteryScanner.TryParseSteelSeriesArctis7Plus(new byte[] { 0xB0, 0x00, 0x02, 0x01 }, out lvl, out chg) && lvl == 50 && chg, "lvl=" + lvl);
+        Check("SS.Nova5", BatteryScanner.TryParseSteelSeriesNova5Or3(new byte[] { 0xB0, 0x03, 0x00, 68, 0x00 }, out lvl, out chg) && lvl == 68 && !chg, "lvl=" + lvl);
+        byte[] novaPro = new byte[16]; novaPro[6] = 6; novaPro[15] = 0x02;
+        Check("SS.NovaPro", BatteryScanner.TryParseSteelSeriesNovaPro(novaPro, out lvl, out chg) && lvl == 75 && chg, "lvl=" + lvl);
+        Check("SS.Arctis7Legacy", BatteryScanner.TryParseSteelSeriesArctis7Legacy(new byte[] { 0x06, 0x18, 91 }, out lvl) && lvl == 91, "lvl=" + lvl);
+        Check("SS.Arctis1", BatteryScanner.TryParseSteelSeriesArctis1(new byte[] { 0x06, 0x12, 0x00, 44 }, out lvl) && lvl == 44, "lvl=" + lvl);
+        Check("SS.Arctis9", BatteryScanner.TryParseSteelSeriesArctis9(new byte[] { 0x00, 0x20, 0x00, 0x7F, 0x01 }, out lvl, out chg) && lvl >= 45 && lvl <= 55 && chg, "lvl=" + lvl);
+
+        // Corsair Void / HS70
+        Check("Corsair.Normal", BatteryScanner.TryParseCorsairVoidBattery(new byte[] { 0x64, 0x00, 77, 177, 0x01 }, out lvl, out chg) && lvl == 77 && !chg, "lvl=" + lvl);
+        Check("Corsair.MicUpAndCharging", BatteryScanner.TryParseCorsairVoidBattery(new byte[] { 0x64, 0x00, (byte)(62 | 0x80), 177, 0x04 }, out lvl, out chg) && lvl == 62 && chg, "lvl=" + lvl);
+        Check("Corsair.Offline", !BatteryScanner.TryParseCorsairVoidBattery(new byte[] { 0x64, 0x00, 62, 177, 0x00 }, out lvl, out chg), "offline rejected");
+
+        // HyperX Cloud Flight voltage
+        byte[] hx = new byte[20];
+        hx[3] = 0x0F; hx[4] = 0xB4; // 4020 mV -> 100%
+        Check("HyperX.FlightFull", BatteryScanner.TryParseHyperXCloudFlight(hx, out lvl, out chg) && lvl == 100 && !chg, "lvl=" + lvl);
+        hx[3] = 0x11; hx[4] = 0x00; // > 0x100B charging voltage skipped
+        Check("HyperX.FlightChargingSkip", !BatteryScanner.TryParseHyperXCloudFlight(hx, out lvl, out chg), "charging voltage skipped");
+
+        // ATK / MCHOSE 0x55 0x65
+        Check("AtkMchose.Discharging", BatteryScanner.TryParseAtkMchoseHeadset(new byte[] { 0x55, 0x65, 90, 0x02 }, out lvl, out chg) && lvl == 90 && !chg, "lvl=" + lvl);
+        Check("AtkMchose.Charging", BatteryScanner.TryParseAtkMchoseHeadset(new byte[] { 0x55, 0x65, 45, 0x03 }, out lvl, out chg) && lvl == 45 && chg, "lvl=" + lvl);
+        Check("AtkMchose.InvalidState", !BatteryScanner.TryParseAtkMchoseHeadset(new byte[] { 0x55, 0x65, 45, 0x00 }, out lvl, out chg), "invalid rejected");
+
+        // Logitech HID++ 0x1F20 ADC
+        byte[] adc = { 0x11, 0xFF, 0x07, 0x0B, (byte)(3811 >> 8), (byte)(3811 & 0xFF), 0x03 };
+        Check("Logitech.Adc1F20", BatteryScanner.TryParseLogitechAdcBattery(adc, out lvl, out chg) && lvl == 50 && chg, "lvl=" + lvl);
+    }
+
+    private static void TestExpandedBrandNaming()
+    {
+        string type, cat;
+        bool ok = true;
+        BatteryScanner.Classify("Razer Viper V3 Pro", out type, out cat); ok = ok && type == "mouse";
+        BatteryScanner.Classify("Razer DeathStalker V2 Pro", out type, out cat); ok = ok && type == "keyboard";
+        BatteryScanner.Classify("SteelSeries Arctis Nova 7", out type, out cat); ok = ok && type == "headphone";
+        BatteryScanner.Classify("Corsair HS80 MAX Wireless", out type, out cat); ok = ok && type == "headphone";
+        BatteryScanner.Classify("HyperX Cloud III S Wireless", out type, out cat); ok = ok && type == "headphone";
+        BatteryScanner.Classify("ATK Neptune N9 V2 Ultra", out type, out cat); ok = ok && type == "headphone";
+        BatteryScanner.Classify("MCHOSE V9 Pro Wireless", out type, out cat); ok = ok && type == "headphone";
+        BatteryScanner.Classify("VXE R1 Pro Max", out type, out cat); ok = ok && type == "mouse";
+        BatteryScanner.Classify("GameSir Cyclone 2", out type, out cat); ok = ok && type == "gamepad";
+        BatteryScanner.Classify("DualSense Edge", out type, out cat); ok = ok && type == "gamepad";
+        Check("Naming.ExpandedGlobalAndDomesticBrands", ok, "10/10 brands classified");
     }
 }

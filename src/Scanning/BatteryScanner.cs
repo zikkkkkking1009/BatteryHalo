@@ -37,6 +37,15 @@ namespace MyFinderBattery
                 try { ScanLogitech(ifaces, hidList); }
                 catch (Exception ex) { Log.Warn("ScanLogitech", ex); }
 
+                try { ScanRazerHid(ifaces, hidList); }
+                catch (Exception ex) { Log.Warn("ScanRazerHid", ex); }
+
+                try { ScanHeadsetsHid(ifaces, hidList); }
+                catch (Exception ex) { Log.Warn("ScanHeadsetsHid", ex); }
+
+                try { ScanPlayStationHid(ifaces, hidList); }
+                catch (Exception ex) { Log.Warn("ScanPlayStationHid", ex); }
+
                 try { ScanStandardHidBattery(ifaces, hidList); }
                 catch (Exception ex) { Log.Warn("ScanStandardHidBattery", ex); }
 

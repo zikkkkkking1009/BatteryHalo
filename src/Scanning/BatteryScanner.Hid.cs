@@ -251,5 +251,97 @@ namespace MyFinderBattery
 
             return null;
         }
+
+        internal static byte[] NormalizeHidInputPayload(byte[] raw, int readLen, bool expectUnnumberedReport)
+        {
+            if (raw == null || readLen <= 0) return null;
+            int count = Math.Min(readLen, raw.Length);
+            if (expectUnnumberedReport && raw[0] == 0x00 && count > 1)
+            {
+                byte[] trimmed = new byte[count - 1];
+                Array.Copy(raw, 1, trimmed, 0, count - 1);
+                return trimmed;
+            }
+            byte[] copy = new byte[count];
+            Array.Copy(raw, 0, copy, 0, count);
+            return copy;
+        }
+
+        private static byte[] ReadInputReport(HidIface iface, int timeoutMs, Func<byte[], int, bool> matcher)
+        {
+            IntPtr h = CreateFileW(iface.Path, 0x80000000u, 3, IntPtr.Zero, 3, 0x40000000u, IntPtr.Zero);
+            if (h == IntPtr.Zero || h.ToInt64() == -1) return null;
+
+            IntPtr ovPtr = IntPtr.Zero;
+            IntPtr inBuf = IntPtr.Zero;
+            IntPtr hEvent = IntPtr.Zero;
+
+            try
+            {
+                int inLen = iface.InLen > 0 ? iface.InLen : 64;
+                int ovSize = Marshal.SizeOf(typeof(OVERLAPPED));
+                int evOffset = (int)Marshal.OffsetOf(typeof(OVERLAPPED), "hEvent");
+
+                ovPtr = Marshal.AllocHGlobal(ovSize);
+                inBuf = Marshal.AllocHGlobal(inLen);
+                hEvent = CreateEventW(IntPtr.Zero, true, false, null);
+                if (hEvent == IntPtr.Zero) return null;
+
+                byte[] managedBuf = new byte[inLen];
+                var sw = Stopwatch.StartNew();
+
+                for (int reads = 0; reads < 6; reads++)
+                {
+                    int remain = timeoutMs - (int)sw.ElapsedMilliseconds;
+                    if (remain <= 0) break;
+
+                    ZeroOverlappedWithEvent(ovPtr, ovSize, evOffset, hEvent);
+                    int read = 0;
+                    bool ok = ReadFileOverlappedPtr(h, inBuf, inLen, IntPtr.Zero, ovPtr);
+                    int err = ok ? 0 : Marshal.GetLastWin32Error();
+                    if (!ok && err == 997)
+                    {
+                        uint wr = WaitForSingleObject(hEvent, (uint)remain);
+                        if (wr != 0)
+                        {
+                            CancelIoEx(h, ovPtr);
+                            GetOverlappedResultPtr(h, ovPtr, out read, true);
+                            return null;
+                        }
+                        ok = GetOverlappedResultPtr(h, ovPtr, out read, true);
+                    }
+                    else if (ok)
+                    {
+                        ok = GetOverlappedResultPtr(h, ovPtr, out read, true);
+                    }
+
+                    if (ok && read > 0)
+                    {
+                        int copyLen = Math.Min(read, inLen);
+                        Marshal.Copy(inBuf, managedBuf, 0, copyLen);
+                        if (matcher == null || matcher(managedBuf, copyLen))
+                        {
+                            byte[] result = new byte[copyLen];
+                            Array.Copy(managedBuf, result, copyLen);
+                            return result;
+                        }
+                    }
+                    else if (!ok)
+                    {
+                        return null;
+                    }
+                }
+            }
+            catch { return null; }
+            finally
+            {
+                if (hEvent != IntPtr.Zero) CloseHandle(hEvent);
+                if (inBuf != IntPtr.Zero) Marshal.FreeHGlobal(inBuf);
+                if (ovPtr != IntPtr.Zero) Marshal.FreeHGlobal(ovPtr);
+                CloseHandle(h);
+            }
+
+            return null;
+        }
     }
 }
