@@ -71,7 +71,7 @@
 </p>
 
 <p align="center">
-  <sub>Pure C# optics sample underlying wallpaper luminance and bend edge highlights continuously (`ThemeMix` lerp). Minimalist card header with just Refresh & Close.</sub>
+  <sub>Pure C# optics sample underlying wallpaper luminance and bend edge highlights continuously (<code>ThemeMix</code> lerp). Minimalist card header with just Refresh &amp; Close.</sub>
 </p>
 
 <p align="center">
