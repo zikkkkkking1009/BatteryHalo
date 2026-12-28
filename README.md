@@ -62,7 +62,7 @@
 
 ### 方式一：直接下载（推荐）
 
-前往 [Releases](https://github.com/zikkkkkking1009/BatteryHalo/releases/latest) 下载 `BatteryHalo-v3.4.0-win-x64.zip`，解压后双击 `BatteryHalo.exe` 即可运行（Windows 自带 .NET Framework 4.x，无需安装任何运行时）。
+前往 [Releases](https://github.com/zikkkkkking1009/BatteryHalo/releases/latest) 下载 `BatteryHalo-v1.0.0-win-x64.zip`，解压后双击 `BatteryHalo.exe` 即可运行（Windows 自带 .NET Framework 4.x，无需安装任何运行时）。
 
 ### 方式二：交互说明
 

@@ -62,7 +62,7 @@ One unified Liquid Glass capsule — float it freely on your desktop or dock it 
 
 ### Download Release (Recommended)
 
-Grab `BatteryHalo-v3.4.0-win-x64.zip` from [Releases](https://github.com/zikkkkkking1009/BatteryHalo/releases/latest), unzip, and run `BatteryHalo.exe` — no extra runtime required.
+Grab `BatteryHalo-v1.0.0-win-x64.zip` from [Releases](https://github.com/zikkkkkking1009/BatteryHalo/releases/latest), unzip, and run `BatteryHalo.exe` — no extra runtime required.
 
 ### Controls
 
