@@ -4,32 +4,32 @@
 
 <br />
 
+<p align="center">
+  <a href="README.md"><img src="assets/badges/lang_zh_off.svg" height="30" alt="切换至简体中文" /></a>
+  &nbsp;
+  <img src="assets/badges/lang_en_on.svg" height="30" alt="English" />
+</p>
+
 <h3>Ditch 2 GB of bloated vendor suites. One 228 KB Liquid Glass capsule for every wireless peripheral on Windows.</h3>
 
-<p>
-  <a href="https://github.com/zikkkkkking1009/BatteryHalo/releases/download/v1.1.0/BatteryHalo-v1.1.0-win-x64.zip">
-    <img src="https://img.shields.io/badge/%E2%AC%87%20Download%20for%20Windows%20v1.1.0-136%20KB%20Portable-30D158?style=for-the-badge" alt="Download for Windows v1.1.0" />
-  </a>
-  &nbsp;
-  <a href="https://github.com/zikkkkkking1009/BatteryHalo/releases/latest">
-    <img src="https://img.shields.io/github/v/release/zikkkkkking1009/BatteryHalo?style=for-the-badge&color=1F6FEB&label=Release" alt="Latest Release" />
-  </a>
-  &nbsp;
-  <a href="README.md">
-    <img src="https://img.shields.io/badge/Language-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-555555?style=for-the-badge" alt="简体中文 README" />
-  </a>
+<p align="center">
+  <a href="https://github.com/zikkkkkking1009/BatteryHalo/releases/download/v1.1.0/BatteryHalo-v1.1.0-win-x64.zip"><img src="assets/badges/cta_download_en.svg" height="42" alt="Download for Windows v1.1.0 (136 KB)" /></a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/zikkkkkking1009/BatteryHalo/releases/latest"><img src="assets/badges/cta_releases_en.svg" height="42" alt="All Releases" /></a>
 </p>
 
-<p>
-  <a href="https://github.com/zikkkkkking1009/BatteryHalo/actions/workflows/ci.yml"><img src="https://github.com/zikkkkkking1009/BatteryHalo/actions/workflows/ci.yml/badge.svg" alt="Build & Test" /></a>
-  <img src="https://img.shields.io/badge/Platform-Windows%2010%202004%2B%20%2F%2011-0078D4?style=flat-square" alt="Platform" />
-  <img src="https://img.shields.io/badge/RAM-~3%20MB%20Idle-30D158?style=flat-square" alt="RAM" />
-  <img src="https://img.shields.io/badge/License-MIT-30D158?style=flat-square" alt="MIT License" />
+<p align="center">
+  <a href="https://github.com/zikkkkkking1009/BatteryHalo/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/zikkkkkking1009/BatteryHalo/ci.yml?branch=main&style=flat-square&label=CI&labelColor=161B22&color=30D158&logo=githubactions&logoColor=white" alt="CI Status" /></a>
+  <a href="https://github.com/zikkkkkking1009/BatteryHalo/releases/latest"><img src="https://img.shields.io/github/v/release/zikkkkkking1009/BatteryHalo?style=flat-square&label=Release&labelColor=161B22&color=1F6FEB&logo=github&logoColor=white" alt="Latest Release" /></a>
+  <img src="https://img.shields.io/badge/Windows-10%202004%2B%20%2F%2011-0078D4?style=flat-square&labelColor=161B22" alt="Platform" />
+  <img src="https://img.shields.io/badge/RAM-~3%20MB%20Idle-238636?style=flat-square&labelColor=161B22" alt="RAM" />
+  <img src="https://img.shields.io/badge/License-MIT-6E7681?style=flat-square&labelColor=161B22" alt="MIT License" />
+  <a href="https://github.com/zikkkkkking1009/BatteryHalo/stargazers"><img src="https://img.shields.io/github/stars/zikkkkkking1009/BatteryHalo?style=flat-square&label=Stars&labelColor=161B22&color=E3B341&logo=github&logoColor=white" alt="GitHub Stars" /></a>
 </p>
 
-| **`228 KB`** | **`~3 MB`** | **`0.55 ms/frame`** | **`10+ Brands`** |
+| **`228&nbsp;KB`** | **`~3&nbsp;MB`** | **`0.55&nbsp;ms`** | **`10+&nbsp;Brands`** |
 | :---: | :---: | :---: | :---: |
-| Single portable `.exe` | Tray-only idle RAM | 240Hz silky drag | + Bluetooth / HID / Gamepads |
+| Single portable `.exe` | Tray-only idle RAM | 240Hz frame time | + Bluetooth / HID / Gamepads |
 
 </div>
 
@@ -91,18 +91,19 @@
 ## Supported Brands & Protocols
 
 <p align="center">
-  <img src="https://img.shields.io/badge/ASUS%20ROG-000000?style=flat-square" alt="ASUS ROG" />
-  <img src="https://img.shields.io/badge/Razer-44D62C?style=flat-square&logoColor=black" alt="Razer" />
-  <img src="https://img.shields.io/badge/Logitech%20G-00B8FC?style=flat-square&logoColor=white" alt="Logitech" />
-  <img src="https://img.shields.io/badge/SteelSeries-FF5200?style=flat-square" alt="SteelSeries" />
-  <img src="https://img.shields.io/badge/Corsair-FFD200?style=flat-square&logoColor=black" alt="Corsair" />
-  <img src="https://img.shields.io/badge/HyperX-E11B22?style=flat-square" alt="HyperX" />
-  <img src="https://img.shields.io/badge/PlayStation-003087?style=flat-square" alt="PlayStation" />
-  <img src="https://img.shields.io/badge/Xbox%20%2F%20XInput-107C10?style=flat-square" alt="Xbox" />
-  <img src="https://img.shields.io/badge/ATK%20%2F%20MCHOSE-374151?style=flat-square" alt="ATK / MCHOSE" />
-  <img src="https://img.shields.io/badge/AULA%20%2F%20Compx-4B5563?style=flat-square" alt="AULA / Compx" />
-  <img src="https://img.shields.io/badge/Bluetooth%20%2F%20BLE-0082FC?style=flat-square" alt="Bluetooth" />
-  <img src="https://img.shields.io/badge/USB--IF%20HID-2563EB?style=flat-square" alt="USB-IF HID" />
+  <img src="https://img.shields.io/badge/ASUS%20ROG-161B22?style=flat-square&logo=republicofgamers&logoColor=FF1E27" height="26" alt="ASUS ROG" />
+  <img src="https://img.shields.io/badge/Razer-161B22?style=flat-square&logo=razer&logoColor=44D62C" height="26" alt="Razer" />
+  <img src="https://img.shields.io/badge/%20-Logitech%20G-161B22?style=flat-square&labelColor=00B8FC" height="26" alt="Logitech G" />
+  <img src="https://img.shields.io/badge/SteelSeries-161B22?style=flat-square&logo=steelseries&logoColor=FF5200" height="26" alt="SteelSeries" />
+  <img src="https://img.shields.io/badge/Corsair-161B22?style=flat-square&logo=corsair&logoColor=FFD200" height="26" alt="Corsair" />
+  <img src="https://img.shields.io/badge/HyperX-161B22?style=flat-square&logo=hyperx&logoColor=E11B22" height="26" alt="HyperX" />
+  <br />
+  <img src="https://img.shields.io/badge/PlayStation-161B22?style=flat-square&logo=playstation&logoColor=3B82F6" height="26" alt="PlayStation" />
+  <img src="https://img.shields.io/badge/%20-Xbox%20%2F%20XInput-161B22?style=flat-square&labelColor=107C10" height="26" alt="Xbox / XInput" />
+  <img src="https://img.shields.io/badge/%20-ATK%20%2F%20MCHOSE-161B22?style=flat-square&labelColor=9CA3AF" height="26" alt="ATK / MCHOSE" />
+  <img src="https://img.shields.io/badge/%20-AULA%20%2F%20Compx-161B22?style=flat-square&labelColor=9CA3AF" height="26" alt="AULA / Compx" />
+  <img src="https://img.shields.io/badge/Bluetooth%20%2F%20BLE-161B22?style=flat-square&logo=bluetooth&logoColor=38BDF8" height="26" alt="Bluetooth / BLE" />
+  <img src="https://img.shields.io/badge/%20-USB--IF%20HID-161B22?style=flat-square&labelColor=6366F1" height="26" alt="USB-IF HID" />
 </p>
 
 | Connection | Protocol / Brand | Notes |
