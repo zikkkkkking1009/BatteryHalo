@@ -4,45 +4,106 @@
 
 <br />
 
-**简体中文** | [English](README_EN.md)
+<h3>告别 2GB 厂商全家桶，一个 228 KB 液态玻璃胶囊看清所有无线外设电量</h3>
 
-<br />
+<p>
+  <a href="https://github.com/zikkkkkking1009/BatteryHalo/releases/download/v1.1.0/BatteryHalo-v1.1.0-win-x64.zip">
+    <img src="https://img.shields.io/badge/%E2%AC%87%20%E7%AB%8B%E5%8D%B3%E4%B8%8B%E8%BD%BD%20Windows%20%E7%89%88%20v1.1.0-136%20KB%20%E5%85%8D%E5%AE%89%E8%A3%85-30D158?style=for-the-badge" alt="立即下载 Windows 版 v1.1.0" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/zikkkkkking1009/BatteryHalo/releases/latest">
+    <img src="https://img.shields.io/github/v/release/zikkkkkking1009/BatteryHalo?style=for-the-badge&color=1F6FEB&label=Release" alt="Latest Release" />
+  </a>
+  &nbsp;
+  <a href="README_EN.md">
+    <img src="https://img.shields.io/badge/Language-English-555555?style=for-the-badge" alt="English README" />
+  </a>
+</p>
 
-[![Build & Test](https://github.com/zikkkkkking1009/BatteryHalo/actions/workflows/ci.yml/badge.svg)](https://github.com/zikkkkkking1009/BatteryHalo/actions/workflows/ci.yml)
-[![Latest Release](https://img.shields.io/github/v/release/zikkkkkking1009/BatteryHalo?style=flat-square&color=30D158)](https://github.com/zikkkkkking1009/BatteryHalo/releases/latest)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%202004%2B%20%2F%2011-0078D4?style=flat-square)](https://github.com/zikkkkkking1009/BatteryHalo/releases/latest)
-[![Runtime](https://img.shields.io/badge/.NET%20Framework-4.x%20Built--in-512BD4?style=flat-square)](#从源码编译)
-[![License](https://img.shields.io/badge/License-MIT-30D158?style=flat-square)](LICENSE)
+<p>
+  <a href="https://github.com/zikkkkkking1009/BatteryHalo/actions/workflows/ci.yml"><img src="https://github.com/zikkkkkking1009/BatteryHalo/actions/workflows/ci.yml/badge.svg" alt="Build & Test" /></a>
+  <img src="https://img.shields.io/badge/Platform-Windows%2010%202004%2B%20%2F%2011-0078D4?style=flat-square" alt="Platform" />
+  <img src="https://img.shields.io/badge/RAM-~3%20MB%20Idle-30D158?style=flat-square" alt="RAM" />
+  <img src="https://img.shields.io/badge/License-MIT-30D158?style=flat-square" alt="MIT License" />
+</p>
 
-极简、零外部依赖的 Windows 无线外设电量托盘工具。<br />
-只有一个液态玻璃电量胶囊，可自由拖放至桌面，或直接停靠在任务栏右侧。
+| **`228 KB`** | **`~3 MB`** | **`0.55 ms/帧`** | **`10+ 品牌`** |
+| :---: | :---: | :---: | :---: |
+| 单文件免安装 | 托盘静默内存 | 240Hz 零延迟拖拽 | + 通用蓝牙 / HID / 手柄 |
 
 </div>
 
 ---
 
-## 视觉预览
+## 一眼看懂：丝滑交互演示
 
 <p align="center">
-  <img src="assets/showcase_scene.png" width="92%" alt="BatteryHalo Desktop and Taskbar Concept" />
+  <img src="assets/demo_interaction.gif" width="92%" alt="BatteryHalo 交互演示：深浅壁纸自适应折射、无空气墙直拖停靠任务栏、点击展开极简卡片" />
 </p>
 
 <p align="center">
-  <img src="assets/preview_compact.png" width="500" alt="Rendered Liquid Glass Capsule" />
+  <sub>① 桌面自由拖动（深浅壁纸实时自适应折射） → ② 无空气墙直拖任务栏（自动唤醒 + 虚线停靠槽） → ③ 轻点展开极简详情卡片</sub>
+</p>
+
+---
+
+## 为什么选 BatteryHalo？
+
+<p align="center">
+  <img src="assets/vs_bloatware.png" width="96%" alt="传统外设全家桶 vs BatteryHalo 电量光环" />
+</p>
+
+| 维度 | 传统外设驱动全家桶 | BatteryHalo 电量光环 |
+| --- | --- | --- |
+| **体积与依赖** | 多套合计 `1.5–3 GB`，装完一堆服务 | **`228 KB` 单文件**（压缩包 `136 KB`），零第三方依赖 |
+| **常驻内存** | `500 MB–1.5 GB` 后台常驻 | 仅托盘弹窗待机 **`~3 MB`**，常驻胶囊亦极轻 |
+| **多品牌混搭** | 耳机一套、鼠标一套、键盘再一套 | **一个胶囊统一显示**，告别来回切软件 |
+| **查看效率** | 得打开臃肿主界面才能瞄一眼电量 | **停靠任务栏右侧**，余光一眼看清（低电自动红环提醒） |
+| **视觉与流畅度** | 依赖系统透明效果 / 窗口生硬 | **纯 C# Snell 液态玻璃折射**，关掉透明效果依然通透；240Hz 跟手 |
+| **隐私与广告** | 强推账号登录、广告弹窗、遥测上报 | **100% 离线开源（MIT）**，零广告零账号零遥测 |
+
+---
+
+## 液态玻璃视觉与实机渲染
+
+<p align="center">
+  <img src="assets/preview_adaptive.png" width="96%" alt="深浅壁纸自适应液态玻璃对比" />
 </p>
 
 <p align="center">
-  <img src="assets/preview_taskbar.png" width="760" alt="Rendered Taskbar Docked Capsule" />
+  <sub>纯 C# 光学管线实时采样壁纸亮度与边缘折射，跨图层平滑过渡（`ThemeMix` 连续插值），右上方极简保留「刷新」与「收起 / 关闭」两个按钮。</sub>
 </p>
 
-## 核心特性
+<p align="center">
+  <img src="assets/preview_compact.png" width="460" alt="实机 C# 渲染桌面胶囊" />
+  <br />
+  <sub>实机 C# 光学引擎渲染：悬浮液态玻璃胶囊</sub>
+</p>
 
-- **单一胶囊仓**：任何时刻只存在一个电量胶囊，桌面 ↔ 任务栏右侧无缝拖入拖出，告别重复悬浮窗。
-- **240Hz 零延迟拖拽**：VSync 帧循环 + 4× 降采样缓存（均值 `0.55 ms/帧`），高刷屏丝滑跟手；拖向自动隐藏任务栏时会主动唤醒并显示虚线停靠槽。
-- **液态玻璃光学引擎**：纯 C# Snell 折射光学管线，不依赖系统“透明效果”开关，支持深浅壁纸平滑自适应（旧版 Win10 自动回退半透明卡片不重影）。
-- **轻量且稳定**：零第三方依赖，仅托盘弹窗待机约 `3 MB` 内存；异步 HID 读取全程非托管内存并排空 IRP，通过并发强制 Gen2 GC 硬件压测。
+<p align="center">
+  <img src="assets/preview_taskbar.png" width="760" alt="实机 C# 渲染任务栏停靠胶囊" />
+  <br />
+  <sub>实机 C# 光学引擎渲染：任务栏右侧单胶囊停靠态（全局唯一，无重复悬浮窗）</sub>
+</p>
 
-## 支持设备
+---
+
+## 支持品牌与协议
+
+<p align="center">
+  <img src="https://img.shields.io/badge/ASUS%20ROG-000000?style=flat-square" alt="ASUS ROG" />
+  <img src="https://img.shields.io/badge/Razer-44D62C?style=flat-square&logoColor=black" alt="Razer" />
+  <img src="https://img.shields.io/badge/Logitech%20G-00B8FC?style=flat-square&logoColor=white" alt="Logitech" />
+  <img src="https://img.shields.io/badge/SteelSeries-FF5200?style=flat-square" alt="SteelSeries" />
+  <img src="https://img.shields.io/badge/Corsair-FFD200?style=flat-square&logoColor=black" alt="Corsair" />
+  <img src="https://img.shields.io/badge/HyperX-E11B22?style=flat-square" alt="HyperX" />
+  <img src="https://img.shields.io/badge/PlayStation-003087?style=flat-square" alt="PlayStation" />
+  <img src="https://img.shields.io/badge/Xbox%20%2F%20XInput-107C10?style=flat-square" alt="Xbox" />
+  <img src="https://img.shields.io/badge/ATK%20%2F%20MCHOSE-374151?style=flat-square" alt="ATK / MCHOSE" />
+  <img src="https://img.shields.io/badge/AULA%20%2F%20Compx-4B5563?style=flat-square" alt="AULA / Compx" />
+  <img src="https://img.shields.io/badge/Bluetooth%20%2F%20BLE-0082FC?style=flat-square" alt="Bluetooth" />
+  <img src="https://img.shields.io/badge/USB--IF%20HID-2563EB?style=flat-square" alt="USB-IF HID" />
+</p>
 
 | 连接方式 | 协议 / 品牌 | 支持情况与说明 |
 | --- | --- | --- |
@@ -59,29 +120,27 @@
 | USB / 蓝牙 | Sony PlayStation（`0x054C`） | DualShock 4、DualSense、DualSense Edge（Linux `hid-playstation` 协议）* |
 | 2.4GHz 接收器 | ATK / 迈从 MCHOSE | ATK Neptune N9 V2 Ultra、MCHOSE X9 / V9 Pro（`0x55/0x65` 协议）* |
 
-> `*` 标注的品牌已严格按官方开源上游驱动（OpenRazer / HeadsetControl / Linux `hid-playstation`）字节规范实现并通过 `SelfTest` 单元测试，因开发者手头无对应实体硬件，**欢迎对应品牌玩家反馈实测结果**。若你的设备仍未显示，可运行以下命令生成**脱敏诊断报告**（不含用户名、完整 MAC 或序列号）并提交 [Issue](https://github.com/zikkkkkking1009/BatteryHalo/issues)：
+> `*` 标注的品牌已严格按官方开源上游驱动（OpenRazer / HeadsetControl / Linux `hid-playstation`）字节规范实现并通过 `SelfTest`（98/98 项）单元测试，因开发者手头无对应实体硬件，**欢迎对应品牌玩家反馈实测结果**。若你的设备仍未显示，可运行以下命令生成**脱敏诊断报告**（不含用户名、完整 MAC 或序列号）并提交 [Issue](https://github.com/zikkkkkking1009/BatteryHalo/issues)：
 > ```bat
 > BatteryHalo.exe --diag diag.txt
 > ```
 
-## 快速开始
+---
 
-### 方式一：直接下载（推荐）
+## 30 秒快速上手
 
-前往 [Releases](https://github.com/zikkkkkking1009/BatteryHalo/releases/latest) 下载 `BatteryHalo-v1.1.0-win-x64.zip`，解压后双击 `BatteryHalo.exe` 即可运行（Windows 自带 .NET Framework 4.x，无需安装任何运行时）。
+1. **下载**：点击顶部按钮或前往 [Releases](https://github.com/zikkkkkking1009/BatteryHalo/releases/latest) 下载 `BatteryHalo-v1.1.0-win-x64.zip`（仅 `136 KB`）。
+2. **解压并运行**：双击 `BatteryHalo.exe` 即可（Windows 自带 .NET Framework 4.x，免安装零依赖）。
+3. **日常操作**：
+   - **左键点击托盘 / 状态栏胶囊**：展开或收起详情卡片
+   - **拖动胶囊**：全屏自由拖动；拉到任务栏虚线框变绿 `松手停靠` 后松手即停靠
+   - **双击桌面胶囊**：展开详情卡片（右上角仅 `刷新` / `收起` 两个按钮）
+   - **托盘右键菜单**（4 项极简）：`电量胶囊` · `刷新` · `开机自启动` · `退出`
 
-### 方式二：交互说明
+<details>
+<summary><b>🛠 开发者指南（从源码编译 / CLI 参数 / 目录结构）</b></summary>
 
-- **左键点击托盘 / 状态栏胶囊**：展开或收起电量卡片。
-- **拖动胶囊**：全屏自由拖动；拖向任务栏出现虚线框 `拖至此处停靠`，进入热区变绿 `松手停靠` 后松手即停靠。
-- **双击桌面胶囊**：展开详情卡片（右上角仅保留 `刷新` 与 `收起 / 关闭` 两个按钮）。
-- **托盘右键菜单**（4 项极简）：
-  1. `电量胶囊`（开/关常驻胶囊，记忆上次停靠在状态栏或桌面）
-  2. `刷新`
-  3. `开机自启动`
-  4. `退出`
-
-### 从源码编译
+<br />
 
 仅使用 Windows 自带 `csc.exe`（C# 5 语法），无需 Visual Studio 或 .NET SDK：
 
@@ -97,30 +156,42 @@ output\SelfTest.exe
 - `--diag <path>`：导出脱敏硬件诊断报告（用于反馈新设备适配）
 - `--stress-scan <count>`：在并发强制 Gen2 GC 下连续执行 HID 扫描压测
 
-## 目录结构
-
 ```text
 src/
 ├── App.cs              入口、单实例、PerMonitorV2 DPI、异常日志
 ├── AssemblyInfo.cs     程序集版本信息
 ├── Core/               配置、色板、稳定合并、防抖、日志
 ├── Glass/              液态玻璃光学引擎与背景缓存
-├── Scanning/           蓝牙/BLE、标准 HID、XInput、罗技/华硕/Compx 并行扫描与脱敏诊断
+├── Scanning/           蓝牙/BLE、标准 HID、XInput、ROG/Compx/罗技/雷蛇/赛睿/海盗船/HyperX/Sony/ATK 并行扫描
 ├── Services/           任务栏几何/Z序、调度、低电提醒、自启、全屏检测
 ├── Tray/               托盘菜单、图标绘制、单一胶囊调度
 └── UI/                 悬浮卡片/胶囊、任务栏停靠组件、虚线停靠槽
 tests/
-└── SelfTest.cs         单元测试与 240Hz 渲染压测
+└── SelfTest.cs         98 项单元测试与 240Hz 渲染压测
 ```
 
-## 常见问题
+</details>
+
+<details>
+<summary><b>❓ 常见问题（SmartScreen / 配置路径 / 系统要求）</b></summary>
+
+<br />
 
 - **首次运行提示 Windows SmartScreen**：程序未购买商业代码签名证书，点击 **更多信息 → 仍要运行**，或自行通过 `build.bat ci` 编译。
 - **配置与日志位置**：
   - 配置：`%APPDATA%\BatteryHalo\settings.ini`
   - 日志：`%LOCALAPPDATA%\BatteryHalo\halo.log`
-- **系统需求**：Windows 10 2004 (Build 19041)+ / Windows 11（64 位），.NET Framework 4.7.2+（更早 Win10 版本自动关闭防自捕截屏并回退半透明卡片）。
+- **系统需求**：Windows 10 2004 (Build 19041)+ / Windows 11（64 位），.NET Framework 4.7.2+（更早 Win10 版本自动回退半透明卡片不重影）。
 
-## 开源协议
+</details>
 
-基于 [MIT License](LICENSE) 开源。
+---
+
+<div align="center">
+
+如果你也被多家外设驱动全家桶折磨过，点个 ⭐ **Star** 支持一下！<br />
+欢迎带着 `--diag diag.txt` 报告来 [Issues](https://github.com/zikkkkkking1009/BatteryHalo/issues) 许愿你的无线外设。
+
+<sub>基于 [MIT License](LICENSE) 开源 · 无广告 · 无遥测 · 纯本地运行</sub>
+
+</div>

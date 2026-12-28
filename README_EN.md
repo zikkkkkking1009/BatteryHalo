@@ -4,45 +4,106 @@
 
 <br />
 
-[简体中文](README.md) | **English**
+<h3>Ditch 2 GB of bloated vendor suites. One 228 KB Liquid Glass capsule for every wireless peripheral on Windows.</h3>
 
-<br />
+<p>
+  <a href="https://github.com/zikkkkkking1009/BatteryHalo/releases/download/v1.1.0/BatteryHalo-v1.1.0-win-x64.zip">
+    <img src="https://img.shields.io/badge/%E2%AC%87%20Download%20for%20Windows%20v1.1.0-136%20KB%20Portable-30D158?style=for-the-badge" alt="Download for Windows v1.1.0" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/zikkkkkking1009/BatteryHalo/releases/latest">
+    <img src="https://img.shields.io/github/v/release/zikkkkkking1009/BatteryHalo?style=for-the-badge&color=1F6FEB&label=Release" alt="Latest Release" />
+  </a>
+  &nbsp;
+  <a href="README.md">
+    <img src="https://img.shields.io/badge/Language-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-555555?style=for-the-badge" alt="简体中文 README" />
+  </a>
+</p>
 
-[![Build & Test](https://github.com/zikkkkkking1009/BatteryHalo/actions/workflows/ci.yml/badge.svg)](https://github.com/zikkkkkking1009/BatteryHalo/actions/workflows/ci.yml)
-[![Latest Release](https://img.shields.io/github/v/release/zikkkkkking1009/BatteryHalo?style=flat-square&color=30D158)](https://github.com/zikkkkkking1009/BatteryHalo/releases/latest)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%202004%2B%20%2F%2011-0078D4?style=flat-square)](https://github.com/zikkkkkking1009/BatteryHalo/releases/latest)
-[![Runtime](https://img.shields.io/badge/.NET%20Framework-4.x%20Built--in-512BD4?style=flat-square)](#build-from-source)
-[![License](https://img.shields.io/badge/License-MIT-30D158?style=flat-square)](LICENSE)
+<p>
+  <a href="https://github.com/zikkkkkking1009/BatteryHalo/actions/workflows/ci.yml"><img src="https://github.com/zikkkkkking1009/BatteryHalo/actions/workflows/ci.yml/badge.svg" alt="Build & Test" /></a>
+  <img src="https://img.shields.io/badge/Platform-Windows%2010%202004%2B%20%2F%2011-0078D4?style=flat-square" alt="Platform" />
+  <img src="https://img.shields.io/badge/RAM-~3%20MB%20Idle-30D158?style=flat-square" alt="RAM" />
+  <img src="https://img.shields.io/badge/License-MIT-30D158?style=flat-square" alt="MIT License" />
+</p>
 
-Minimalist, zero-dependency wireless peripheral battery monitor for Windows.<br />
-One unified Liquid Glass capsule — float it freely on your desktop or dock it right beside the system tray.
+| **`228 KB`** | **`~3 MB`** | **`0.55 ms/frame`** | **`10+ Brands`** |
+| :---: | :---: | :---: | :---: |
+| Single portable `.exe` | Tray-only idle RAM | 240Hz silky drag | + Bluetooth / HID / Gamepads |
 
 </div>
 
 ---
 
-## Preview
+## Live Interaction Demo
 
 <p align="center">
-  <img src="assets/showcase_scene.png" width="92%" alt="BatteryHalo Desktop and Taskbar Concept" />
+  <img src="assets/demo_interaction.gif" width="92%" alt="BatteryHalo Demo: Adaptive Liquid Glass drag, taskbar dock drop zone, and minimalist card expand" />
 </p>
 
 <p align="center">
-  <img src="assets/preview_compact.png" width="500" alt="Rendered Liquid Glass Capsule" />
+  <sub>① Drag across dark/light wallpapers (real-time adaptive refraction) → ② Pull down to wake auto-hide taskbar & snap into the drop zone → ③ Click to expand the minimalist card</sub>
+</p>
+
+---
+
+## Why BatteryHalo?
+
+<p align="center">
+  <img src="assets/vs_bloatware.png" width="96%" alt="Vendor Bloatware Suites vs BatteryHalo" />
+</p>
+
+| Comparison | Bloated Vendor Suites | BatteryHalo |
+| --- | --- | --- |
+| **Disk Footprint** | `1.5–3 GB` across multiple suites | **`228 KB` single `.exe`** (`136 KB` ZIP), zero dependencies |
+| **Idle Memory** | `500 MB–1.5 GB` always running | **`~3 MB`** in tray-only mode |
+| **Mixed Brands** | One heavy app per manufacturer | **One unified capsule** for everything |
+| **Glanceability** | Must open clunky dashboards | **Docked right beside the system tray** (auto red ring ≤ 20%) |
+| **Optics & Feel** | Breaks when Windows transparency is off | **Pure C# Snell-refraction glass**; silky 240Hz drag |
+| **Privacy** | Forced logins, popups, telemetry | **100% offline & open-source (MIT)** — zero ads, zero tracking |
+
+---
+
+## Liquid Glass Craft & Real Renders
+
+<p align="center">
+  <img src="assets/preview_adaptive.png" width="96%" alt="Dark vs Light Adaptive Liquid Glass Cards" />
 </p>
 
 <p align="center">
-  <img src="assets/preview_taskbar.png" width="760" alt="Rendered Taskbar Docked Capsule" />
+  <sub>Pure C# optics sample underlying wallpaper luminance and bend edge highlights continuously (`ThemeMix` lerp). Minimalist card header with just Refresh & Close.</sub>
 </p>
 
-## Highlights
+<p align="center">
+  <img src="assets/preview_compact.png" width="460" alt="Real C# Rendered Liquid Glass Capsule" />
+  <br />
+  <sub>Actual C# glass engine render: floating Liquid Glass capsule</sub>
+</p>
 
-- **Single Unified Capsule**: Only one capsule exists at a time — drag it seamlessly between your desktop and the right side of the taskbar with zero duplicate windows.
-- **240Hz Silky Dragging**: VSync-locked `CompositionTarget.Rendering` loop + 4× downsampled backdrop cache (`~0.55 ms/frame`). Auto-wakes the Windows 11 auto-hide taskbar with a dashed drop zone guide.
-- **Liquid Glass Optics**: Pure C# Snell-refraction glass pipeline that works even when Windows transparency effects are disabled, with smooth light/dark adaptive transitions (clean fallback on older Win10).
-- **Tiny & Rock-Solid**: Zero third-party dependencies, `~3 MB` idle RAM in tray-only mode, unmanaged `OVERLAPPED` HID buffers with proper IRP draining verified under concurrent forced Gen2 GC stress testing.
+<p align="center">
+  <img src="assets/preview_taskbar.png" width="760" alt="Real C# Rendered Taskbar Docked Capsule" />
+  <br />
+  <sub>Actual C# glass engine render: single unified capsule docked on the Windows taskbar</sub>
+</p>
 
-## Supported Devices
+---
+
+## Supported Brands & Protocols
+
+<p align="center">
+  <img src="https://img.shields.io/badge/ASUS%20ROG-000000?style=flat-square" alt="ASUS ROG" />
+  <img src="https://img.shields.io/badge/Razer-44D62C?style=flat-square&logoColor=black" alt="Razer" />
+  <img src="https://img.shields.io/badge/Logitech%20G-00B8FC?style=flat-square&logoColor=white" alt="Logitech" />
+  <img src="https://img.shields.io/badge/SteelSeries-FF5200?style=flat-square" alt="SteelSeries" />
+  <img src="https://img.shields.io/badge/Corsair-FFD200?style=flat-square&logoColor=black" alt="Corsair" />
+  <img src="https://img.shields.io/badge/HyperX-E11B22?style=flat-square" alt="HyperX" />
+  <img src="https://img.shields.io/badge/PlayStation-003087?style=flat-square" alt="PlayStation" />
+  <img src="https://img.shields.io/badge/Xbox%20%2F%20XInput-107C10?style=flat-square" alt="Xbox" />
+  <img src="https://img.shields.io/badge/ATK%20%2F%20MCHOSE-374151?style=flat-square" alt="ATK / MCHOSE" />
+  <img src="https://img.shields.io/badge/AULA%20%2F%20Compx-4B5563?style=flat-square" alt="AULA / Compx" />
+  <img src="https://img.shields.io/badge/Bluetooth%20%2F%20BLE-0082FC?style=flat-square" alt="Bluetooth" />
+  <img src="https://img.shields.io/badge/USB--IF%20HID-2563EB?style=flat-square" alt="USB-IF HID" />
+</p>
 
 | Connection | Protocol / Brand | Notes |
 | --- | --- | --- |
@@ -59,25 +120,27 @@ One unified Liquid Glass capsule — float it freely on your desktop or dock it 
 | USB / Bluetooth | Sony PlayStation (`0x054C`) | DualShock 4, DualSense, DualSense Edge (Linux `hid-playstation` protocol)* |
 | 2.4GHz Receiver | ATK / MCHOSE | ATK Neptune N9 V2 Ultra, MCHOSE X9 / V9 Pro (`0x55/0x65` protocol)* |
 
-> `*` Implemented strictly from upstream open-source protocol specs (OpenRazer / HeadsetControl / Linux `hid-playstation`) and verified with `SelfTest` unit tests; physical hardware reports from community owners are welcome! If a device is still missing, attach a **privacy-safe diagnostic report** (no username, full MAC, or serial paths) to an [Issue](https://github.com/zikkkkkking1009/BatteryHalo/issues):
+> `*` Implemented strictly from upstream open-source protocol specs (OpenRazer / HeadsetControl / Linux `hid-playstation`) and verified with `SelfTest` (`98/98` unit tests); physical hardware reports from community owners are welcome! If a device is still missing, attach a **privacy-safe diagnostic report** (no username, full MAC, or serial paths) to an [Issue](https://github.com/zikkkkkking1009/BatteryHalo/issues):
 > ```bat
 > BatteryHalo.exe --diag diag.txt
 > ```
 
-## Quick Start
+---
 
-### Download Release (Recommended)
+## 30-Second Quick Start
 
-Grab `BatteryHalo-v1.1.0-win-x64.zip` from [Releases](https://github.com/zikkkkkking1009/BatteryHalo/releases/latest), unzip, and run `BatteryHalo.exe` — no extra runtime required.
+1. **Download**: Grab `BatteryHalo-v1.1.0-win-x64.zip` (`136 KB`) from the button above or [Releases](https://github.com/zikkkkkking1009/BatteryHalo/releases/latest).
+2. **Unzip & run**: Double-click `BatteryHalo.exe` — built-in .NET Framework 4.x means zero extra runtime installs.
+3. **Controls**:
+   - **Left-click tray / docked capsule**: Toggle the detail card
+   - **Drag capsule**: Move freely anywhere; pull toward the taskbar until the dashed drop zone turns green and release to dock
+   - **Double-click desktop capsule**: Expand into the detail card (just `Refresh` and `Close` in the header)
+   - **Tray menu** (4 minimal items): Toggle capsule · Refresh · Start with Windows · Exit
 
-### Controls
+<details>
+<summary><b>🛠 Developer Guide (Build from Source / CLI Options)</b></summary>
 
-- **Left-click tray / docked capsule**: Toggle the detail card.
-- **Drag capsule**: Move freely anywhere; pull toward the taskbar to reveal the dashed drop zone, turn green, and release to dock.
-- **Double-click desktop capsule**: Expand into the detail card (header has just `Refresh` and `Collapse / Close`).
-- **Tray menu** (4 minimal items): `电量胶囊` (toggle resident capsule, remembers docked vs desktop) · `刷新` (refresh) · `开机自启动` (start with Windows) · `退出` (exit).
-
-## Build from Source
+<br />
 
 Uses only the built-in Windows `csc.exe` (C# 5) — no Visual Studio or .NET SDK required:
 
@@ -93,7 +156,12 @@ CLI options:
 - `--diag <path>` — write redacted hardware diagnostics for new-device support
 - `--stress-scan <count>` — run repeated HID scans under concurrent forced Gen2 GC
 
-## FAQ
+</details>
+
+<details>
+<summary><b>❓ FAQ (SmartScreen / Config Paths / Requirements)</b></summary>
+
+<br />
 
 - **SmartScreen warning on first run**: The binary is unsigned. Choose **More info → Run anyway**, or build it locally with `build.bat ci`.
 - **Config & log paths**:
@@ -101,6 +169,15 @@ CLI options:
   - Log: `%LOCALAPPDATA%\BatteryHalo\halo.log`
 - **Requirements**: Windows 10 2004 (Build 19041)+ / Windows 11 (64-bit), .NET Framework 4.7.2+.
 
-## License
+</details>
 
-Released under the [MIT License](LICENSE).
+---
+
+<div align="center">
+
+Tired of running 4 bloated vendor suites just to check your battery? Give it a ⭐ **Star**!<br />
+Open an [Issue](https://github.com/zikkkkkking1009/BatteryHalo/issues) with `--diag diag.txt` to request new wireless devices.
+
+<sub>MIT Licensed · Zero Ads · Zero Telemetry · 100% Local</sub>
+
+</div>
