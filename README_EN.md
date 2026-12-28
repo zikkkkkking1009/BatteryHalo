@@ -27,7 +27,7 @@
   <a href="https://github.com/zikkkkkking1009/BatteryHalo/stargazers"><img src="https://img.shields.io/github/stars/zikkkkkking1009/BatteryHalo?style=flat-square&label=Stars&labelColor=161B22&color=E3B341&logo=github&logoColor=white" alt="GitHub Stars" /></a>
 </p>
 
-| **`228&nbsp;KB`** | **`~3&nbsp;MB`** | **`0.55&nbsp;ms`** | **`10+&nbsp;Brands`** |
+| <b><code>228&nbsp;KB</code></b> | <b><code>~3&nbsp;MB</code></b> | <b><code>0.55&nbsp;ms</code></b> | <b><code>10+&nbsp;Brands</code></b> |
 | :---: | :---: | :---: | :---: |
 | Single portable `.exe` | Tray-only idle RAM | 240Hz frame time | + Bluetooth / HID / Gamepads |
 

@@ -27,7 +27,7 @@
   <a href="https://github.com/zikkkkkking1009/BatteryHalo/stargazers"><img src="https://img.shields.io/github/stars/zikkkkkking1009/BatteryHalo?style=flat-square&label=Stars&labelColor=161B22&color=E3B341&logo=github&logoColor=white" alt="GitHub Stars" /></a>
 </p>
 
-| **`228&nbsp;KB`** | **`~3&nbsp;MB`** | **`0.55&nbsp;ms`** | **`10+&nbsp;品牌`** |
+| <b><code>228&nbsp;KB</code></b> | <b><code>~3&nbsp;MB</code></b> | <b><code>0.55&nbsp;ms</code></b> | <b><code>10+&nbsp;品牌</code></b> |
 | :---: | :---: | :---: | :---: |
 | 单文件免安装 | 托盘静默内存 | 240Hz 单帧耗时 | + 蓝牙 / HID / 手柄 |
 
