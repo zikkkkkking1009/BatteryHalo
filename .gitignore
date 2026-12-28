@@ -1,0 +1,11 @@
+output/
+tmp/
+*.exe
+*.pdb
+*.log
+*.log.old
+*.ini
+*.user
+*.docx
+.vs/
+__pycache__/

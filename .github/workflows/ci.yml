@@ -1,0 +1,28 @@
+name: Build & Test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build BatteryHalo and SelfTest
+        shell: cmd
+        run: build.bat ci
+
+      - name: Run SelfTest
+        shell: pwsh
+        run: .\output\SelfTest.exe
+
+      - name: Upload executable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BatteryHalo-win-x64
+          path: output/BatteryHalo.exe
